@@ -1,0 +1,86 @@
+{{- $data := hugo.Data.weekly_puzzles -}}
+{{- $past := where $data.puzzles "id" "ne" $data.current -}}
+<style>
+.weekly-archive-intro {
+    color: var(--secondary);
+    margin-bottom: 24px;
+}
+
+.weekly-archive-list {
+    display: grid;
+    gap: 18px;
+}
+
+.weekly-archive-item {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.weekly-archive-item h2 {
+    font-size: 1.2rem;
+    margin: 0 0 4px;
+}
+
+.weekly-archive-date {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    margin: 0 0 14px;
+}
+
+.weekly-archive-image {
+    border-radius: 6px;
+    display: block;
+    height: auto;
+    margin: 16px auto;
+    max-height: 460px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.weekly-archive-detail {
+    border-top: 1px solid var(--border);
+    margin-top: 14px;
+    padding-top: 12px;
+}
+
+.weekly-archive-detail summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.weekly-archive-back {
+    display: inline-block;
+    margin-top: 24px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+</style>
+
+<p class="weekly-archive-intro">Previous weekly puzzles, with hints and solutions where available.</p>
+<section class="weekly-archive-list">
+    {{ range $past }}
+    <article class="weekly-archive-item">
+        <h2>{{ .title }}</h2>
+        <p class="weekly-archive-date">Week of {{ .displayDate }}</p>
+        <div>{{ .statement | markdownify }}</div>
+        {{ with .image }}<img class="weekly-archive-image" src="{{ . }}" alt="Puzzle illustration">{{ end }}
+        {{ with .hint }}
+        <details class="weekly-archive-detail">
+            <summary>Hint</summary>
+            <div>{{ . | markdownify }}</div>
+        </details>
+        {{ end }}
+        {{ with .solution }}
+        <details class="weekly-archive-detail">
+            <summary>Solution</summary>
+            <div>{{ . | markdownify }}</div>
+        </details>
+        {{ end }}
+    </article>
+    {{ else }}
+    <p>No previous puzzles yet. The first one will appear here when a new weekly puzzle is published.</p>
+    {{ end }}
+</section>
+<a class="weekly-archive-back" href="/puzzles/weekly/">Back to the current puzzle</a>

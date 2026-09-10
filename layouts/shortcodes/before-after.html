@@ -1,0 +1,66 @@
+<div class="ba-container">
+  <img src="{{ .Get "before" }}" alt="Before" class="ba-image-before">
+  <div class="ba-image-after" style="background-image: url('{{ .Get "after" }}');"></div>
+  <input type="range" min="0" max="100" value="50" class="ba-slider" oninput="this.previousElementSibling.style.width=this.value+'%'">
+</div>
+
+<style>
+.ba-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px; /* 限制最大宽度，防止图片太大 */
+  margin: 2em auto;
+  overflow: hidden;
+  border-radius: 8px; /* 加个圆角，更精致 */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* 加个阴影 */
+}
+
+.ba-image-before {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ba-image-after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%; /* 初始显示一半 */
+  height: 100%;
+  background-size: cover;
+  background-position: left center;
+  border-right: 3px solid white; /* 中间的分割线 */
+}
+
+.ba-slider {
+  position: absolute;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  margin: 0;
+  transition: opacity 0.2s;
+  cursor: ew-resize; /* 鼠标悬停时显示左右箭头 */
+  top: 0;
+  left: 0;
+}
+
+/* 隐藏滑动条的默认样式 */
+.ba-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 5px; /* 这里其实是分割线的点击区域宽度 */
+  height: 100vh;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.ba-slider::-moz-range-thumb {
+  width: 5px;
+  height: 100vh;
+  background: transparent;
+  cursor: ew-resize;
+}
+</style>

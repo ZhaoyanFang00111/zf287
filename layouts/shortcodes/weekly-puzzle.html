@@ -1,0 +1,252 @@
+{{- $data := hugo.Data.weekly_puzzles -}}
+{{- $current := index (where $data.puzzles "id" $data.current) 0 -}}
+<style>
+.weekly-puzzle {
+    --weekly-ink: var(--primary);
+    --weekly-muted: var(--secondary);
+    --weekly-line: var(--border);
+    --weekly-card: var(--entry);
+    --weekly-soft: color-mix(in srgb, var(--entry) 78%, var(--theme));
+    color: var(--weekly-ink);
+}
+
+.weekly-topline {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+}
+
+.weekly-archive-link,
+.weekly-archive-back {
+    color: var(--weekly-muted);
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.weekly-layout {
+    display: grid;
+    gap: 26px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+}
+
+.weekly-current,
+.weekly-submit {
+    background: var(--weekly-card);
+    border: 1px solid var(--weekly-line);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.weekly-current h2,
+.weekly-submit h2 {
+    font-size: 1.25rem;
+    margin: 0 0 12px;
+}
+
+.weekly-kicker {
+    color: var(--weekly-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin: 0 0 5px;
+    text-transform: uppercase;
+}
+
+.weekly-date,
+.weekly-note,
+.weekly-status {
+    color: var(--weekly-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.weekly-date {
+    margin-top: -6px;
+}
+
+.weekly-statement {
+    background: var(--weekly-soft);
+    border-left: 4px solid var(--weekly-ink);
+    margin-top: 18px;
+    padding: 16px;
+}
+
+.weekly-statement > :first-child,
+.weekly-hint > :first-child {
+    margin-top: 0;
+}
+
+.weekly-statement > :last-child,
+.weekly-hint > :last-child {
+    margin-bottom: 0;
+}
+
+.weekly-image {
+    border-radius: 6px;
+    display: block;
+    height: auto;
+    margin: 18px auto 0;
+    max-height: 540px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.weekly-hint {
+    border-top: 1px solid var(--weekly-line);
+    margin-top: 18px;
+    padding-top: 14px;
+}
+
+.weekly-hint summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.weekly-hint[open] summary {
+    margin-bottom: 10px;
+}
+
+.weekly-form {
+    display: grid;
+    gap: 14px;
+}
+
+.weekly-field {
+    display: grid;
+    gap: 6px;
+}
+
+.weekly-field label {
+    font-weight: 700;
+}
+
+.weekly-field input,
+.weekly-field textarea {
+    background: var(--theme);
+    border: 1px solid var(--weekly-line);
+    border-radius: 6px;
+    color: var(--weekly-ink);
+    font: inherit;
+    padding: 10px 12px;
+    width: 100%;
+}
+
+.weekly-field textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+.weekly-button {
+    background: var(--weekly-ink);
+    border: 1px solid var(--weekly-ink);
+    border-radius: 6px;
+    color: var(--theme);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    padding: 12px 14px;
+}
+
+.weekly-button:hover {
+    transform: translateY(-1px);
+}
+
+.weekly-status {
+    min-height: 1.4em;
+}
+
+.weekly-status.is-bad {
+    color: #d1433b;
+}
+
+@media (max-width: 820px) {
+    .weekly-layout {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<section class="weekly-puzzle">
+    <div class="weekly-topline">
+        <a class="weekly-archive-link" href="/puzzles/weekly/archive/">Past puzzles</a>
+    </div>
+    <div class="weekly-layout">
+        <article class="weekly-current">
+            <p class="weekly-kicker">Current Puzzle</p>
+            <h2>{{ $current.title }}</h2>
+            <p class="weekly-date">Week of {{ $current.displayDate }}</p>
+            <div class="weekly-statement">{{ $current.statement | markdownify }}</div>
+            {{ with $current.image }}
+            <img class="weekly-image" src="{{ . }}" alt="{{ $current.imageAlt }}">
+            {{ end }}
+            {{ with $current.hint }}
+            <details class="weekly-hint">
+                <summary>Hint</summary>
+                <div>{{ . | markdownify }}</div>
+            </details>
+            {{ end }}
+        </article>
+
+        <aside class="weekly-submit">
+            <h2>Submit an Answer</h2>
+            <form class="weekly-form" data-weekly-form data-puzzle-title="{{ $current.title }}">
+                <div class="weekly-field">
+                    <label for="weekly-name">Name</label>
+                    <input id="weekly-name" name="name" autocomplete="name" required>
+                </div>
+                <div class="weekly-field">
+                    <label for="weekly-crsid">CRSid</label>
+                    <input id="weekly-crsid" name="crsid" autocomplete="username" required>
+                </div>
+                <div class="weekly-field">
+                    <label for="weekly-answer">Answer</label>
+                    <textarea id="weekly-answer" name="answer" required></textarea>
+                </div>
+                <button class="weekly-button" type="submit">Send Answer</button>
+                <p class="weekly-note">This opens an email draft addressed to Zhaoyan.</p>
+                <p class="weekly-status" data-weekly-status aria-live="polite"></p>
+            </form>
+        </aside>
+    </div>
+</section>
+
+<script>
+(function () {
+    const form = document.querySelector("[data-weekly-form]");
+    const status = document.querySelector("[data-weekly-status]");
+    const recipient = "zyfang2019@gmail.com";
+
+    if (!form) {
+        return;
+    }
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get("name") || "").trim();
+        const crsid = String(data.get("crsid") || "").trim();
+        const answer = String(data.get("answer") || "").trim();
+        const puzzleTitle = form.dataset.puzzleTitle || "Weekly Puzzle";
+
+        status.classList.remove("is-bad");
+        if (!name || !crsid || !answer) {
+            status.textContent = "Please fill in your name, CRSid, and answer.";
+            status.classList.add("is-bad");
+            return;
+        }
+
+        const subject = `${puzzleTitle} Answer - ${name} (${crsid})`;
+        const body = [
+            `Puzzle: ${puzzleTitle}`,
+            `Name: ${name}`,
+            `CRSid: ${crsid}`,
+            "",
+            "Answer:",
+            answer
+        ].join("\n");
+
+        window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        status.textContent = "Opening your email app...";
+    });
+})();
+</script>

@@ -1,0 +1,27 @@
+{
+  "current": "2026-09-05-queueing-prisoners",
+  "puzzles": [
+    {
+      "id": "2026-09-05-queueing-prisoners",
+      "title": "Queueing Prisoners",
+      "date": "2026-09-05",
+      "displayDate": "5 September 2026",
+      "statement": "A number of prisoners are about to be executed, but they are offered a chance to survive: Tomorrow, the warders will write a distinct real number on each prisoner's head. The numbers are written simultaneously and the prisoners are not allow to  communicate after the numbers are written. Then they independently choose a hat ((i.e. they cannot see other prisoners' choices), red or blue. Finally the warders put them in a queue, sorted by the numbers on their heads (in ascending or descending order). If the hats in the queue alternates between red and blue (RBRB... or BRBR...), the prisoners can survive. The prisoners chat tonight to figure out a strategy. What is the strategy for all prisoners to survive? If there are m colors of hats, for how many color pattern equivalence classes (two patterns are eqivalent if one can be obtained by changing the distinct colors in one to another group of distinct colors, like change R to B and B to R in the example above) do the prisoners have a strategy to survive?",
+      "image": "",
+      "imageAlt": "",
+      "hint": "Consider the information available to each prisoner.",
+      "solution": "The prisoners order themselves tonight from 1 to n. The next day, each prisoner knows other prisoners' numbers they get tonight as well as the number on their head. So one can view the number on other prisoners' heads as a permutation of n-1 ordered objects. Now an easy strategy would be for one to pick the red hat when the permutation has the same parity as the number they get tonight, and to pick the blue hat otherwise."
+    },
+    {
+      "id": "2026-07-01-testing-puzzle",
+      "title": "Testing puzzle",
+      "date": "2026-07-01",
+      "displayDate": "1 July 2026",
+      "statement": "Find a way to cover three-dimensional space with proper circles (excluding point circles and straight lines) that do not intersect each other.",
+      "image": "",
+      "imageAlt": "",
+      "hint": "",
+      "solution": ""
+    }
+  ]
+}

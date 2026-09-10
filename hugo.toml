@@ -1,0 +1,54 @@
+baseURL = 'https://zf287.user.srcf.net/'
+languageCode = 'zh-cn'
+title = "Zhaoyanet"
+theme = 'PaperMod'
+
+[params]
+    # 【新功能】给全站的代码块（比如你以后贴数学公式、代码等）右上角加上一键复制按钮
+    ShowCodeCopyButtons = true
+
+[params.homeInfoParams]
+    title = "Hi, I'm Zhaoyan 兆言👋"
+    content = """
+I'm currently a Maths undergrad at [St John's College, Cambridge](https://www.joh.cam.ac.uk/). I enjoy playing [Dota2](https://www.dota2.com/home) and the guitar in my free time.
+
+I am currently the puzzle hunter of the [Adams Society](https://adams.soc.srcf.net/committee/), and I will be posting my [puzzles](https://zf287.user.srcf.net/puzzles/) for the society here as well as some random stuff that you might find interesting. Feel free to reach me through my contacts below.
+"""
+
+# ==========================================
+# 🗺️ 顶部菜单栏配置（Puzzles, Posts, About 分流）
+# ==========================================
+[[menu.main]]
+    name = "Puzzles"
+    url = "/puzzles/"
+    weight = 10
+
+[[menu.main]]
+    name = "Posts"
+    url = "/posts/"
+    weight = 20
+
+[[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 30
+
+# ==========================================
+# 📱 社交图标配置
+# ==========================================
+[[params.socialIcons]]
+name = "email"
+url = "mailto:zyfang2019@gmail.com"
+
+[[params.socialIcons]]
+name = "github"
+url = "https://github.com/ZhaoyanFang00111"
+
+[[params.socialIcons]]
+name = "linkedin"
+url = "https://www.linkedin.com/in/zhaoyan-fang/"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true 
